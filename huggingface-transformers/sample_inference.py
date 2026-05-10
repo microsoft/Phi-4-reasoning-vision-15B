@@ -2,14 +2,14 @@
 Sample inference script for Phi4-Siglip.
 
 Usage:
-    cd phi4mm
-    python sample_inference.py
+    python huggingface-transformers/sample_inference.py
 """
+from pathlib import Path
 from PIL import Image
 import torch
 from transformers import AutoModelForCausalLM, AutoProcessor
 
-model_path = "." # change to your model path if not running in the same directory as the model
+model_path = str(Path(__file__).resolve().parent) # change to your model path if not running from the repo checkout
 
 # get first argument as an image path if not throw an error explaining how to use the script with an image
 import sys
