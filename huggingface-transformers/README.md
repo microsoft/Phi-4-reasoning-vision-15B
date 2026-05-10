@@ -29,9 +29,10 @@ pip install flash-attn --no-build-isolation
 
 ### Option A: Use `from_pretrained` directly
 
-Transformers will automatically download and cache the weights the first time you load the model. The `trust_remote_code=True` flag lets it pull the custom modeling files too:
+Transformers will automatically download and cache the weights the first time you load the model. The `trust_remote_code=True` flag lets it pull the custom modeling files too. FlashAttention is optional acceleration; this snippet uses it when installed and falls back to SDPA otherwise:
 
 ```python
+import importlib.util
 import os
 import torch
 from transformers import AutoModelForCausalLM, AutoProcessor
@@ -40,13 +41,18 @@ from PIL import Image
 device = "cuda:0"
 
 model_path = "microsoft/Phi-4-reasoning-vision-15B"
+attn_implementation = (
+    "flash_attention_2"
+    if importlib.util.find_spec("flash_attn") is not None
+    else "sdpa"
+)
 
 print("Loading model...")
 model = AutoModelForCausalLM.from_pretrained(
     model_path,
     torch_dtype=torch.float16,
     device_map=device,
-    attn_implementation="flash_attention_2", # optional: use "sdpa" if you don't have flash_attention installed
+    attn_implementation=attn_implementation,
     trust_remote_code=True,
 )
 
