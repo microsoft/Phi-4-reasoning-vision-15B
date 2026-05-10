@@ -1,7 +1,7 @@
 # VLLM support
 
 ## Requirement:
- - vllm version `16.0` (will not work with earlier versions of vllm)
+ - vllm version `0.16.0` (will not work with earlier versions of vllm)
  - `pip install phi_4_rv_vllm_plugin/` (available in this subdirectory only)
     - run command from directory that contains `phi_4_rv_vllm_plugin` dir
 
@@ -21,7 +21,7 @@ To skip CUDA graphs from being built run previous command with flag `--enforce-e
 
 To simplify the setup you can also build your own image with the following steps:
 
-Running from current directory `Phi-4-reasoning-vision/vllm`
+Running from current directory `Phi-4-reasoning-vision-15B/vllm`
 
 `docker build -t my-custom-image -f ./Dockerfile .`
 
